@@ -30,6 +30,7 @@ button{margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;font-
 <img src="owner-512.png" alt="">
 <h1>Mekkah · Dashboard Owner</h1><p id="st">Membuka dashboard pemilik…</p>
 <div class="pita" id="pita"><i></i></div>
+<button id="bk" type="button" style="display:none;max-width:420px;margin-top:22px">Buka dashboard</button>
 <form id="f"><textarea id="t" placeholder="Tempel link dashboard di sini" autocomplete="off" spellcheck="false"></textarea>
 <div class="salah" id="e">Link tidak dikenali. Tempel link lengkap yang diawali https://script.google.com/macros/s/…</div>
 <button type="submit">Simpan &amp; buka</button>
@@ -46,13 +47,19 @@ var h=location.hash.slice(1),u=null;
 if(h.indexOf('u=')===0){try{u=decodeURIComponent(h.slice(2));}catch(e){}if(u&&sah(u))simpan(u);else u=null;}
 if(!u)u=ambil();
 var atur=/[?&]atur=1/.test(location.search);
-if(u&&sah(u)&&!atur){buka(u);return;}
+var mandiri=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function siapPasang(u){document.getElementById('pita').style.display='none';f.style.display='none';
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);
+  document.getElementById('st').innerHTML='<b style="color:#f6dc8c">Link tersimpan.</b><br>'+(ios?'Pasang ikon: ketuk tombol <b>Bagikan</b> (kotak panah) lalu <b>Tambah ke Layar Utama</b>.':(and?'Pasang ikon: menu <b>&#8942;</b> lalu <b>Tambahkan ke layar utama</b>.':'Pasang ikon: menu <b>&#8942;</b> Chrome lalu <b>Cast, save, and share &rarr; Install page as app</b>.'));
+  var b=document.getElementById('bk');b.style.display='block';b.onclick=function(){location.replace(u);};}
+var f=document.getElementById('f');
+if(u&&sah(u)&&!atur){if(mandiri){buka(u);}else{siapPasang(u);}return;}
 document.getElementById('st').textContent='Tempel link dashboard sekali untuk menyambungkan aplikasi ini.';
 document.getElementById('pita').style.display='none';
-var f=document.getElementById('f');f.style.display='block';
+f.style.display='block';
 f.onsubmit=function(ev){ev.preventDefault();var v=document.getElementById('t').value.trim();
   if(!sah(v)){document.getElementById('e').style.display='block';return;}
-  simpan(v);document.getElementById('st').textContent='Tersimpan. Membuka…';f.style.display='none';document.getElementById('pita').style.display='block';buka(v);};
+  simpan(v);if(mandiri){document.getElementById('st').textContent='Tersimpan. Membuka…';f.style.display='none';document.getElementById('pita').style.display='block';buka(v);}else{siapPasang(v);}};
 })();
 </script>
 </body></html>
