@@ -6,8 +6,6 @@
 <meta name="referrer" content="no-referrer">
 <title>Mekkah · Dashboard Owner</title>
 <meta name="theme-color" content="#0a0a0a">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mekkah Owner">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="owner.webmanifest">
@@ -47,8 +45,9 @@ var h=location.hash.slice(1),u=null;
 if(h.indexOf('u=')===0){try{u=decodeURIComponent(h.slice(2));}catch(e){}if(u&&sah(u))simpan(u);else u=null;}
 if(!u)u=ambil();
 var atur=/[?&]atur=1/.test(location.search);
-var mandiri=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
-function siapPasang(u){document.getElementById('pita').style.display='none';f.style.display='none';
+var mandiri=(navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||/[?&]buka=1/.test(location.search);
+function siapPasang(u){try{history.replaceState(null,'',location.pathname+'?buka=1');}catch(e){}
+  document.getElementById('pita').style.display='none';f.style.display='none';
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),and=/Android/.test(navigator.userAgent);
   document.getElementById('st').innerHTML='<b style="color:#f6dc8c">Link tersimpan.</b><br>'+(ios?'Pasang ikon: ketuk tombol <b>Bagikan</b> (kotak panah) lalu <b>Tambah ke Layar Utama</b>.':(and?'Pasang ikon: menu <b>&#8942;</b> lalu <b>Tambahkan ke layar utama</b>.':'Pasang ikon: menu <b>&#8942;</b> Chrome lalu <b>Cast, save, and share &rarr; Install page as app</b>.'));
   var b=document.getElementById('bk');b.style.display='block';b.onclick=function(){location.replace(u);};}
