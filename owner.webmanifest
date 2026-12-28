@@ -1,0 +1,28 @@
+{
+  "name": "Mekkah · Dashboard Owner",
+  "short_name": "Mekkah Owner",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "scope": "./",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "owner-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "owner-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "owner-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "owner"
+}

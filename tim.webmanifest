@@ -1,0 +1,28 @@
+{
+  "name": "Mekkah · Papan Tim",
+  "short_name": "Papan Tim",
+  "display": "standalone",
+  "background_color": "#06110e",
+  "theme_color": "#06110e",
+  "scope": "./",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "tim-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "tim-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "tim-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "tim"
+}
